@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+package kvstore.v1;
+
+option go_package = "github.com/yourname/kvstore/proto/kvstore/v1;kvstorev1";
+
+// 键值存储服务定义
+service KVStoreService {
+  // 设置键值对
+  rpc Set(SetRequest) returns (SetResponse);
+  // 获取键对应的值
+  rpc Get(GetRequest) returns (GetResponse);
+}
+
+// Set 请求
+message SetRequest {
+  string key = 1;
+  string value = 2;
+}
+
+// Set 响应
+message SetResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+// Get 请求
+message GetRequest {
+  string key = 1;
+}
+
+// Get 响应
+message GetResponse {
+  bool found = 1;
+  string value = 2;
+  string message = 3;
+}

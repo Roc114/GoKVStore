@@ -1,0 +1,10 @@
+version: v1
+plugins:
+  - plugin: buf.build/protocolbuffers/es
+    out: src
+    opt:
+      - target=ts
+  - plugin: buf.build/connectrpc/es
+    out: src
+    opt:
+      - paths=source_relative
